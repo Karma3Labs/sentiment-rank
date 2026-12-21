@@ -8,6 +8,8 @@ from pathlib import Path
 from datetime import datetime
 from dotenv import load_dotenv
 
+from twitter_errors import raise_if_discontinued
+
 load_dotenv()
 
 API_BASE_URL = "https://api.twitterapi.io/twitter/tweet/advanced_search"
@@ -121,6 +123,7 @@ def search_tweets(
         try:
             result = search_tweets_page(query, twitter_api_key, query_type, cursor)
         except Exception as e:
+            raise_if_discontinued(e)
             print(f"Error fetching page: {e}")
             break
 
