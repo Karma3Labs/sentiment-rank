@@ -12,6 +12,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
 import glob
 
+from twitter_errors import raise_if_discontinued
+
 load_dotenv()
 
 print_lock = threading.Lock()
@@ -146,6 +148,7 @@ def fetch_user_tweets(username: str, api_key: str, cutoff_date: datetime, max_tw
             print(f"[{index}/{total}] {username}: {len(tweets)} tweets")
         return username, tweets, True
     except Exception as e:
+        raise_if_discontinued(e)
         with print_lock:
             print(f"[{index}/{total}] {username}: Error - {e}")
         return username, [], False
